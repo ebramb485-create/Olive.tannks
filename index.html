@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة التانكات | متابعة الزيتون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --olive-950:#172315; --olive-900:#263823; --olive-800:#38522f; --olive-700:#4e703f;
+      --olive-600:#668a51; --olive-500:#80a766; --olive-100:#edf4e8; --olive-50:#f7faf5;
+      --ink:#17221b; --muted:#718078; --line:#e6ece3; --white:#fff;
+      --danger:#d95050; --amber:#d99325; --blue:#4384a9; --shadow:0 10px 32px rgba(30,49,25,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f8f3;color:var(--ink);font-family:"Cairo",sans-serif;font-size:14px}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer;border:0}
+    .app{min-height:100vh}
+    .topbar{height:72px;background:linear-gradient(120deg,var(--olive-950),var(--olive-800));padding:0 max(20px,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;box-shadow:0 3px 18px rgba(23,35,21,.18);position:sticky;top:0;z-index:30}
+    .brand{display:flex;align-items:center;gap:11px;white-space:nowrap;cursor:pointer}
+    .brand-icon{height:42px;width:42px;border-radius:13px;background:linear-gradient(145deg,#91b875,#527442);display:grid;place-items:center;font-size:19px;box-shadow:inset 0 1px rgba(255,255,255,.24)}
+    .brand strong{font-size:18px}.brand span{display:block;font-size:11px;color:#c8d8c1;margin-top:-2px}
+    .navigation{display:flex;gap:4px}
+    .nav-link{background:transparent;color:#dbe8d6;border-radius:9px;padding:9px 13px;transition:.2s;font-weight:600}
+    .nav-link:hover,.nav-link.active{background:rgba(255,255,255,.13);color:#fff}
+    .nav-link i{margin-left:6px}
+    .container{max-width:1220px;margin:auto;padding:28px 20px 50px}
+    .view{display:none}.view.active{display:block;animation:appear .28s ease}
+    @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .hero{min-height:235px;padding:35px clamp(22px,5vw,58px);border-radius:24px;background:linear-gradient(118deg,#263b25,#506d3e);color:#fff;overflow:hidden;position:relative;display:flex;align-items:center;box-shadow:var(--shadow)}
+    .hero:after,.hero:before{content:"";position:absolute;border-radius:50%;background:rgba(176,207,129,.11)}
+    .hero:after{height:310px;width:310px;left:-95px;bottom:-170px}.hero:before{height:210px;width:210px;left:24%;top:-145px}
+    .hero-content{position:relative;z-index:1;width:100%}
+    .eyebrow{font-size:12px;color:#cfe3c3;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:7px}
+    .hero h1{font-size:clamp(25px,3vw,37px);margin:8px 0 5px;font-weight:800}.hero p{margin:0 0 21px;color:#e5efdf;max-width:570px}
+    .search-box{display:flex;gap:9px;max-width:650px}
+    .input-icon{position:relative;flex:1}.input-icon i{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#84907f}
+    input,select,textarea{width:100%;border:1px solid #dce5d9;border-radius:10px;background:#fff;color:var(--ink);outline:none;padding:10px 12px;transition:border .18s,box-shadow .18s}
+    input:focus,select:focus,textarea:focus{border-color:var(--olive-500);box-shadow:0 0 0 3px rgba(102,138,81,.14)}
+    .input-icon input{padding-right:40px;height:49px}
+    .btn{border-radius:10px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s;white-space:nowrap}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,#6f9954,#4d743d);box-shadow:0 5px 13px rgba(48,79,36,.25)}
+    .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn-light{background:#fff;color:var(--olive-800)}.btn-light:hover{background:#f1f6ed}
+    .btn-outline{background:#fff;border:1px solid #dbe5d7;color:var(--olive-800)}.btn-outline:hover{background:var(--olive-50)}
+    .btn-danger{background:#fff1f1;color:#bf3636;border:1px solid #ffd5d5}.btn-danger:hover{background:#ffe5e5}
+    .btn-sm{padding:7px 10px;font-size:12px;border-radius:8px}.btn-icon{width:34px;height:34px;padding:0}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:27px 0 13px}
+    .section-head h2{margin:0;font-size:19px;font-weight:800}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .tanks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .tank-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px rgba(25,50,23,.035);transition:.2s;cursor:pointer}
+    .tank-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cadac3}
+    .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+    .tank-number{font-size:17px;font-weight:800;color:var(--olive-800);display:flex;align-items:center;gap:8px}.tank-number i{color:var(--olive-500)}
+    .status{padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700}.status.good{background:#eaf6e8;color:#3c7a3d}.status.pending{background:#fff4dd;color:#a66b05}.status.hold{background:#feeaea;color:#b53e3e}
+    .tank-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid #eef2ec;padding-top:12px}
+    .tank-meta div{font-size:11px;color:var(--muted)}.tank-meta b{display:block;color:#405045;font-size:12px;font-weight:700;margin-top:1px}
+    .empty{padding:40px 20px;text-align:center;background:#fff;border:1px dashed #cfdbcb;border-radius:16px;color:var(--muted)}.empty i{font-size:29px;color:#adc2a4;display:block;margin-bottom:10px}
+    .toolbar{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 3px 11px rgba(25,50,23,.03)}
+    .toolbar .input-icon{min-width:200px;max-width:310px}.toolbar .input-icon input{height:40px}
+    .toolbar select{width:auto;min-width:145px;height:40px;padding:7px 30px 7px 9px;font-size:12px}
+    .table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;box-shadow:0 3px 12px rgba(25,50,23,.035);margin-top:14px}
+    table{width:100%;border-collapse:collapse;min-width:1030px}th{background:#f7faf5;color:#52604f;text-align:right;font-size:11px;padding:13px 15px;font-weight:800;white-space:nowrap}td{padding:13px 15px;border-top:1px solid #edf1eb;color:#405044;font-size:12px;white-space:nowrap}tr:hover td{background:#fbfdf9}.table-id{font-weight:800;color:var(--olive-800)}
+    .detail-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.back{color:var(--olive-700);background:transparent;font-weight:700;padding:7px 0}.back i{margin-left:6px}
+    .detail-title{display:flex;align-items:center;gap:11px}.detail-title .round-icon{height:44px;width:44px;display:grid;place-items:center;background:var(--olive-100);color:var(--olive-700);border-radius:13px}.detail-title h2{margin:0;font-size:21px}.detail-title p{margin:1px 0 0;color:var(--muted);font-size:12px}
+    .detail-layout{display:grid;grid-template-columns:1.4fr .85fr;gap:18px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 3px 12px rgba(25,50,23,.035)}
+    .panel-title{font-size:15px;font-weight:800;margin:0 0 17px;display:flex;align-items:center;justify-content:space-between}.panel-title i{color:var(--olive-600);margin-left:8px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:700;color:#52604e;margin-bottom:6px}.field label small{font-weight:500;color:#9aa598}.field textarea{resize:vertical;min-height:84px}.field.full{grid-column:1/-1}
+    .reading-panel{margin-top:18px}.reading-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.reading-head h3{font-size:15px;margin:0}.reading-head p{font-size:11px;color:var(--muted);margin:2px 0 0}
+    .readings{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.reading-card{border:1px solid #dfe9da;border-radius:12px;background:#fbfdf9;padding:12px;position:relative}.reading-card h4{margin:0 0 9px;color:var(--olive-800);font-size:13px}.reading-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mini-label{font-size:10px;color:var(--muted);display:block;margin-bottom:3px}.reading-card input{padding:7px 8px;font-size:12px}.delete-reading{position:absolute;left:7px;top:7px;color:#bd5555;background:transparent;font-size:13px;padding:3px}
+    .custom-field-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:7px;margin-bottom:10px}.custom-control{display:flex;gap:5px}.custom-control button{height:34px;width:33px;border-radius:7px;color:#718070;background:#f4f7f2}.custom-control button:hover{background:var(--olive-100);color:var(--olive-800)}.custom-control button:last-child:hover{color:#c34646;background:#fff0f0}
+    .aside-note{font-size:12px;color:var(--muted);line-height:1.8;background:var(--olive-50);border-radius:11px;padding:12px;margin-top:15px}.aside-note i{color:var(--olive-600);margin-left:5px}
+    .save-bar{position:sticky;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);margin-top:18px;padding:11px;border:1px solid #dce7d7;border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 24px rgba(25,50,23,.1)}.save-bar span{font-size:12px;color:var(--muted)}
+    .modal-layer{display:none;position:fixed;inset:0;background:rgba(18,30,17,.52);z-index:80;padding:20px;align-items:center;justify-content:center;backdrop-filter:blur(3px)}.modal-layer.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:pop .2s ease}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h3{margin:0;font-size:18px}.close{background:#f1f4f0;color:#60705d;width:31px;height:31px;border-radius:8px}.modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:19px}
+    .toast{position:fixed;bottom:20px;left:20px;z-index:100;background:#263823;color:#fff;border-radius:11px;padding:12px 15px;box-shadow:0 10px 25px rgba(0,0,0,.2);font-size:13px;transform:translateY(80px);opacity:0;transition:.3s}.toast.show{transform:none;opacity:1}.toast i{color:#a7d48d;margin-left:6px}
+    @media(max-width:850px){.tanks-grid{grid-template-columns:repeat(2,1fr)}.detail-layout{grid-template-columns:1fr}.topbar{padding:0 16px}.navigation .nav-text{display:none}.nav-link{padding:9px 11px}.nav-link i{margin:0}.brand span{display:none}}
+    @media(max-width:560px){.topbar{height:64px}.brand strong{font-size:16px}.brand-icon{width:37px;height:37px}.container{padding:18px 14px 35px}.hero{border-radius:18px;padding:27px 19px;min-height:250px}.search-box{flex-wrap:wrap}.search-box .input-icon{flex-basis:100%}.search-box .btn{flex:1}.tanks-grid{grid-template-columns:1fr}.section-head{margin-top:21px}.form-grid{grid-template-columns:1fr}.readings{grid-template-columns:1fr}.panel{padding:16px}.detail-header{align-items:flex-start}.detail-header .btn{font-size:0;padding:9px}.detail-header .btn i{font-size:13px}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar .input-icon{grid-column:1/-1;max-width:none}.toolbar select{min-width:0;width:100%}.custom-field-row{grid-template-columns:1fr}.custom-control{justify-content:flex-end}.save-bar{flex-direction:column;align-items:stretch}.save-bar span{text-align:center}.modal{padding:18px}.tank-meta{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" onclick="showView('home')">
+        <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div><strong>إدارة التانكات</strong><span>متابعة تانكات الزيتون</span></div>
+      </div>
+      <nav class="navigation">
+        <button class="nav-link active" id="nav-home" onclick="showView('home')"><i class="fa-solid fa-house"></i><span class="nav-text">الرئيسية</span></button>
+        <button class="nav-link" id="nav-all" onclick="showView('all')"><i class="fa-solid fa-table-list"></i><span class="nav-text">كل التانكات</span></button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="eyebrow"><i class="fa-solid fa-leaf"></i> نظام ذكي لمتابعة جودة الزيتون</div>
+            <h1>إدارة التانكات بكل سهولة</h1>
+            <p>ابحث عن أي تانك للوصول السريع إلى بياناته وقياساته، أو أضف تانكاً جديداً إلى سجلاتك.</p>
+            <form class="search-box" onsubmit="quickSearch(event)">
+              <div class="input-icon"><i class="fa-solid fa-magnifying-glass"></i><input id="homeSearch" placeholder="اكتب رقم التانك للبحث..." autocomplete="off"></div>
+              <button class="btn btn-light" type="submit"><i class="fa-solid fa-magnifying-glass"></i> بحث</button>
+              <button class="btn btn-primary" type="button" onclick="openTankModal()"><i class="fa-solid fa-plus"></i> إضافة تانك جديد</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div><h2>التانكات الموجودة</h2><p id="homeTankCount">عرض جميع التانكات المسجلة</p></div>
+          <button class="btn btn-outline btn-sm" onclick="showView('all')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <div class="tanks-grid" id="homeTanks"></div>
+      </section>
+
+      <section class="view" id="view-all">
+        <div class="section-head" style="margin-top:0">
+          <div><h2><i class="fa-solid fa-table-list" style="color:var(--olive-600);margin-left:7px"></i>كل التانكات</h2><p>ابحث وفلتر للوصول إلى بيانات أي تانك بسرعة.</p></div>
+          <button class="btn btn-primary" onclick="openTankModal()"><i class="fa-solid fa-plus"></i> إضافة تانك جديد</button>
+        </div>
+        <div class="toolbar">
+          <div class="input-icon"><i class="fa-solid fa-magnifying-glass"></i><input id="tableSearch" oninput="renderTable()" placeholder="بحث سريع برقم التانك..."></div>
+          <select id="supplierFilter" onchange="renderTable()"><option value="">كل الموردين</option></select>
+          <select id="oliveFilter" onchange="renderTable()"><option value="">كل أنواع الزيتون</option></select>
+          <select id="statusFilter" onchange="renderTable()"><option value="">كل الحالات</option><option>جيد</option><option>قيد المتابعة</option><option>موقوف</option></select>
+          <button class="btn btn-outline btn-sm" onclick="clearFilters()"><i class="fa-solid fa-rotate-right"></i> إعادة ضبط</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>رقم التانك</th><th>المورد</th><th>نوع الزيتون</th><th>الورد</th><th>نسبة الملح</th><th>pH</th><th>الحالة</th><th>اللون</th><th>الملاحظات</th><th>تعديل</th></tr></thead>
+            <tbody id="tanksTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-detail">
+        <div class="detail-header">
+          <button class="back" onclick="showView('all')"><i class="fa-solid fa-arrow-right"></i> العودة إلى كل التانكات</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCurrentTank()"><i class="fa-solid fa-trash"></i> حذف التانك</button>
+        </div>
+        <div class="detail-title">
+          <div class="round-icon"><i class="fa-solid fa-oil-can"></i></div>
+          <div><h2 id="detailHeading">بيانات التانك</h2><p>يمكنك تعديل جميع البيانات ثم حفظ التغييرات.</p></div>
+        </div>
+
+        <div class="detail-layout" style="margin-top:17px">
+          <div>
+            <div class="panel">
+              <h3 class="panel-title"><span><i class="fa-solid fa-pen-to-square"></i> البيانات الأساسية</span></h3>
+              <div class="form-grid" id="baseFields"></div>
+            </div>
+            <div class="panel reading-panel">
+              <div class="reading-head">
+                <div><h3><i class="fa-solid fa-flask" style="color:var(--olive-600);margin-left:7px"></i>سجل قياسات الملح و pH</h3><p>أضف قياساً لكل يوم تحتاج إلى متابعته.</p></div>
+                <button class="btn btn-outline btn-sm" onclick="addReading()"><i class="fa-solid fa-plus"></i> إضافة يوم</button>
+              </div>
+              <div class="readings" id="readingsContainer"></div>
+            </div>
+          </div>
+          <aside>
+            <div class="panel">
+              <h3 class="panel-title">
+                <span><i class="fa-solid fa-sliders"></i> خانات إضافية</span>
+                <button class="btn btn-outline btn-sm" onclick="openFieldModal()"><i class="fa-solid fa-plus"></i> خانة</button>
+              </h3>
+              <div id="customFieldsContainer"></div>
+              <div class="aside-note"><i class="fa-solid fa-circle-info"></i>يمكنك إنشاء خانات نصية أو رقمية أو قائمة اختيارات، وتعديل اسمها أو حذفها في أي وقت.</div>
+            </div>
+          </aside>
+        </div>
+        <div class="save-bar"><span><i class="fa-solid fa-circle-info"></i> لن يتم اعتماد التغييرات إلا بعد الضغط على حفظ التعديلات.</span><button class="btn btn-primary" onclick="saveCurrentTank()"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-layer" id="tankModal">
+    <div class="modal">
+      <div class="modal-head"><h3><i class="fa-solid fa-plus" style="color:var(--olive-600);margin-left:7px"></i>إضافة تانك جديد</h3><button class="close" onclick="closeModal('tankModal')"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="form-grid">
+        <div class="field"><label>رقم التانك *</label><input id="newTankId" placeholder="مثال: T-105"></div>
+        <div class="field"><label>المورد</label><input id="newSupplier" placeholder="اسم المورد"></div>
+        <div class="field"><label>نوع الزيتون</label><input id="newOlive" placeholder="مثال: تفاحي"></div>
+        <div class="field"><label>الحالة</label><select id="newStatus"><option>جيد</option><option>قيد المتابعة</option><option>موقوف</option></select></div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-primary" onclick="createTank()"><i class="fa-solid fa-plus"></i> إضافة التانك</button><button class="btn btn-outline" onclick="closeModal('tankModal')">إلغاء</button></div>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="fieldModal">
+    <div class="modal">
+      <div class="modal-head"><h3 id="fieldModalTitle">إضافة خانة جديدة</h3><button class="close" onclick="closeModal('fieldModal')"><i class="fa-solid fa-xmark"></i></button></div>
+      <input type="hidden" id="editingFieldKey">
+      <div class="field" style="margin-bottom:13px"><label>اسم الخانة *</label><input id="customFieldName" placeholder="مثال: درجة الحرارة"></div>
+      <div class="field"><label>نوع الخانة</label><select id="customFieldType" onchange="toggleOptions()"><option value="text">نص</option><option value="number">رقم</option><option value="select">اختيار من قائمة</option></select></div>
+      <div class="field" id="optionsWrap" style="display:none;margin-top:13px"><label>خيارات القائمة <small>افصل بينها بفاصلة</small></label><input id="customFieldOptions" placeholder="مثال: ممتاز، جيد، متوسط"></div>
+      <div class="modal-actions"><button class="btn btn-primary" onclick="saveFieldDefinition()"><i class="fa-solid fa-check"></i> حفظ الخانة</button><button class="btn btn-outline" onclick="closeModal('fieldModal')">إلغاء</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText">تم الحفظ بنجاح</span></div>
+
+  <script>
+    const defaultTanks = [
+      {id:"T-101",supplier:"مزارع الوادي",oliveType:"تفاحي",arrival:"12 / 05 / 2024",status:"جيد",color:"أخضر زيتوني",notes:"جودة ممتازة، متابعة دورية.",readings:[{day:"اليوم 2",salt:"7.2",ph:"4.15"},{day:"اليوم 4",salt:"7.0",ph:"4.12"},{day:"اليوم 8",salt:"6.8",ph:"4.08"}],custom:{}},
+      {id:"T-102",supplier:"شركة النخبة",oliveType:"عزيزي",arrival:"14 / 05 / 2024",status:"قيد المتابعة",color:"أخضر فاتح",notes:"يحتاج متابعة نسبة الملح يومياً.",readings:[{day:"اليوم 2",salt:"8.0",ph:"4.30"},{day:"اليوم 4",salt:"7.7",ph:"4.21"}],custom:{}},
+      {id:"T-103",supplier:"مزارع الوادي",oliveType:"تفاحي",arrival:"16 / 05 / 2024",status:"جيد",color:"أخضر داكن",notes:"",readings:[{day:"اليوم 2",salt:"7.5",ph:"4.18"},{day:"اليوم 4",salt:"7.3",ph:"4.10"},{day:"اليوم 8",salt:"7.1",ph:"4.05"},{day:"اليوم 15",salt:"6.9",ph:"4.00"}],custom:{}},
+      {id:"T-104",supplier:"أراضي الزيتون",oliveType:"شملالي",arrival:"18 / 05 / 2024",status:"موقوف",color:"بني مائل للأخضر",notes:"تم إيقافه لحين مراجعة الجودة.",readings:[{day:"اليوم 2",salt:"8.4",ph:"4.40"}],custom:{}}
+    ];
+    let tanks = JSON.parse(localStorage.getItem("oliveTanksData")) || defaultTanks;
+    let customDefs = JSON.parse(localStorage.getItem("oliveFieldsData")) || [
+      {key:"temperature",name:"درجة الحرارة",type:"number",options:[]},
+      {key:"quality",name:"التقييم العام",type:"select",options:["ممتاز","جيد","متوسط"]}
+    ];
+    tanks.forEach(t=>{t.custom=t.custom||{}});
+    let currentId = null;
+
+    const baseDefinitions = [
+      ["id","رقم التانك","text"],["supplier","المورد","text"],["oliveType","نوع الزيتون","text"],
+      ["arrival","الورد","text"],["status","الحالة","select",["جيد","قيد المتابعة","موقوف"]],
+      ["color","اللون","text"],["notes","الملاحظات","textarea"]
+    ];
+
+    function saveData(){localStorage.setItem("oliveTanksData",JSON.stringify(tanks));localStorage.setItem("oliveFieldsData",JSON.stringify(customDefs))}
+    function statusClass(v){return v==="جيد"?"good":v==="قيد المتابعة"?"pending":"hold"}
+    function latest(t,key){let r=t.readings?.[t.readings.length-1];return r?.[key] || "—"}
+    function tankCard(t){
+      return `<article class="tank-card" onclick="openDetail('${t.id}')">
+        <div class="card-top"><div class="tank-number"><i class="fa-solid fa-oil-can"></i>${esc(t.id)}</div><span class="status ${statusClass(t.status)}">${esc(t.status)}</span></div>
+        <div class="tank-meta"><div>المورد<b>${esc(t.supplier||"—")}</b></div><div>نوع الزيتون<b>${esc(t.oliveType||"—")}</b></div><div>آخر نسبة ملح<b>${esc(latest(t,"salt"))}%</b></div><div>آخر pH<b>${esc(latest(t,"ph"))}</b></div></div>
+      </article>`;
+    }
+    function renderHome(){
+      document.getElementById("homeTankCount").textContent=`${tanks.length} تانك مسجل في النظام`;
+      document.getElementById("homeTanks").innerHTML=tanks.length?tanks.map(tankCard).join(""):`<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-oil-can"></i>لا توجد تانكات مسجلة حالياً.</div>`;
+    }
+    function populateFilters(){
+      const suppliers=[...new Set(tanks.map(t=>t.supplier).filter(Boolean))], olives=[...new Set(tanks.map(t=>t.oliveType).filter(Boolean))];
+      const s=document.getElementById("supplierFilter"), o=document.getElementById("oliveFilter"), sv=s.value, ov=o.value;
+      s.innerHTML='<option value="">كل الموردين</option>'+suppliers.map(x=>`<option ${x===sv?"selected":""}>${esc(x)}</option>`).join("");
+      o.innerHTML='<option value="">كل أنواع الزيتون</option>'+olives.map(x=>`<option ${x===ov?"selected":""}>${esc(x)}</option>`).join("");
+    }
+    function renderTable(){
+      populateFilters();
+      const q=document.getElementById("tableSearch").value.trim().toLowerCase(), s=document.getElementById("supplierFilter").value, o=document.getElementById("oliveFilter").value, st=document.getElementById("statusFilter").value;
+      const rows=tanks.filter(t=>t.id.toLowerCase().includes(q)&&(!s||t.supplier===s)&&(!o||t.oliveType===o)&&(!st||t.status===st));
+      document.getElementById("tanksTable").innerHTML=rows.length?rows.map(t=>`<tr>
+        <td class="table-id">${esc(t.id)}</td><td>${esc(t.supplier||"—")}</td><td>${esc(t.oliveType||"—")}</td><td>${esc(t.arrival||"—")}</td>
+        <td>${esc(latest(t,"salt"))}%</td><td>${esc(latest(t,"ph"))}</td><td><span class="status ${statusClass(t.status)}">${esc(t.status)}</span></td>
+        <td>${esc(t.color||"—")}</td><td title="${esc(t.notes)}">${esc((t.notes||"—").slice(0,24))}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="openDetail('${t.id}')"><i class="fa-solid fa-pen"></i> تعديل</button></td></tr>`).join(""):`<tr><td colspan="10"><div class="empty">لا توجد نتائج مطابقة للبحث.</div></td></tr>`;
+    }
+    function showView(name){
+      document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+      document.getElementById("view-"+name).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(x=>x.classList.remove("active"));
+      if(name==="home") document.getElementById("nav-home").classList.add("active");
+      if(name==="all"){document.getElementById("nav-all").classList.add("active");renderTable()}
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function quickSearch(e){
+      e.preventDefault(); const id=document.getElementById("homeSearch").value.trim().toLowerCase();
+      const found=tanks.find(t=>t.id.toLowerCase()===id);
+      if(found) openDetail(found.id); else {document.getElementById("tableSearch").value=id;showView("all");toast("لم يتم العثور على تانك مطابق، يمكنك إضافته الآن.");}
+    }
+    function openDetail(id){
+      currentId=id;const t=tanks.find(x=>x.id===id);if(!t)return;
+      document.getElementById("detailHeading").textContent="بيانات التانك "+t.id;
+      renderDetail();showView("detail");
+    }
+    function createInput(def,value,prefix="base"){
+      const [key,label,type,opts]=def;
+      let control=type==="textarea"?`<textarea id="${prefix}-${key}" placeholder="أضف ملاحظاتك هنا...">${esc(value||"")}</textarea>`:
+      type==="select"?`<select id="${prefix}-${key}">${opts.map(x=>`<option ${value===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`:
+      `<input id="${prefix}-${key}" type="${type}" value="${esc(value||"")}">`;
+      return `<div class="field ${key==="notes"?"full":""}"><label>${esc(label)}</label>${control}</div>`;
+    }
+    function renderDetail(){
+      const t=tanks.find(x=>x.id===currentId);if(!t)return;
+      document.getElementById("baseFields").innerHTML=baseDefinitions.map(d=>createInput(d,t[d[0]])).join("");
+      document.getElementById("readingsContainer").innerHTML=(t.readings||[]).map((r,i)=>`
+        <div class="reading-card"><button class="delete-reading" title="حذف القياس" onclick="removeReading(${i})"><i class="fa-solid fa-trash"></i></button>
+        <h4 contenteditable="true" oninput="updateReadingDay(${i},this.textContent)">${esc(r.day)}</h4>
+        <div class="reading-fields"><div><span class="mini-label">نسبة الملح %</span><input type="number" step="0.01" value="${esc(r.salt||"")}" oninput="updateReading(${i},'salt',this.value)"></div><div><span class="mini-label">pH</span><input type="number" step="0.01" value="${esc(r.ph||"")}" oninput="updateReading(${i},'ph',this.value)"></div></div></div>`).join("");
+      const con=document.getElementById("customFieldsContainer");
+      con.innerHTML=customDefs.length?customDefs.map(d=>{
+        const value=t.custom[d.key]||"";
+        const control=d.type==="select"?`<select id="custom-${d.key}">${d.options.map(o=>`<option ${value===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`:`<input id="custom-${d.key}" type="${d.type}" value="${esc(value)}">`;
+        return `<div class="custom-field-row"><div class="field"><label>${esc(d.name)}</label>${control}</div><div class="custom-control"><button onclick="editField('${d.key}')" title="تعديل اسم الخانة"><i class="fa-solid fa-pen"></i></button><button onclick="deleteField('${d.key}')" title="حذف الخانة"><i class="fa-solid fa-trash"></i></button></div></div>`;
+      }).join(""):`<div class="empty" style="padding:24px 10px;font-size:12px"><i class="fa-solid fa-square-plus"></i>أضف خانات مخصصة حسب احتياجك.</div>`;
+    }
+    function updateReading(i,key,value){tanks.find(x=>x.id===currentId).readings[i][key]=value}
+    function updateReadingDay(i,value){tanks.find(x=>x.id===currentId).readings[i].day=value.trim()||"يوم جديد"}
+    function addReading(){const t=tanks.find(x=>x.id===currentId);t.readings.push({day:"اليوم "+(t.readings.length+1),salt:"",ph:""});renderDetail()}
+    function removeReading(i){if(confirm("هل تريد حذف هذا القياس؟")){tanks.find(x=>x.id===currentId).readings.splice(i,1);renderDetail()}}
+    function saveCurrentTank(){
+      const t=tanks.find(x=>x.id===currentId), oldId=t.id;
+      baseDefinitions.forEach(d=>t[d[0]]=document.getElementById("base-"+d[0]).value.trim());
+      if(t.id!==oldId && tanks.some(x=>x.id===t.id)){t.id=oldId;toast("رقم التانك مستخدم مسبقاً.");return}
+      customDefs.forEach(d=>t.custom[d.key]=document.getElementById("custom-"+d.key).value);
+      currentId=t.id;saveData();renderHome();renderTable();document.getElementById("detailHeading").textContent="بيانات التانك "+t.id;toast("تم حفظ تعديلات التانك بنجاح.");
+    }
+    function openTankModal(){document.getElementById("tankModal").classList.add("show");setTimeout(()=>document.getElementById("newTankId").focus(),100)}
+    function createTank(){
+      const id=document.getElementById("newTankId").value.trim();
+      if(!id){toast("يرجى إدخال رقم التانك.");return}if(tanks.some(t=>t.id.toLowerCase()===id.toLowerCase())){toast("رقم التانك موجود بالفعل.");return}
+      tanks.unshift({id,supplier:document.getElementById("newSupplier").value.trim(),oliveType:document.getElementById("newOlive").value.trim(),arrival:"",status:document.getElementById("newStatus").value,color:"",notes:"",readings:[{day:"اليوم 2",salt:"",ph:""}],custom:{}});
+      saveData();closeModal("tankModal");["newTankId","newSupplier","newOlive"].forEach(x=>document.getElementById(x).value="");renderHome();openDetail(id);toast("تمت إضافة التانك الجديد.");
+    }
+    function openFieldModal(){
+      document.getElementById("editingFieldKey").value="";document.getElementById("fieldModalTitle").textContent="إضافة خانة جديدة";
+      document.getElementById("customFieldName").value="";document.getElementById("customFieldType").value="text";document.getElementById("customFieldOptions").value="";toggleOptions();document.getElementById("fieldModal").classList.add("show");
+    }
+    function editField(key){
+      const d=customDefs.find(x=>x.key===key);document.getElementById("editingFieldKey").value=key;document.getElementById("fieldModalTitle").textContent="تعديل الخانة";
+      document.getElementById("customFieldName").value=d.name;document.getElementById("customFieldType").value=d.type;document.getElementById("customFieldOptions").value=d.options.join("، ");toggleOptions();document.getElementById("fieldModal").classList.add("show");
+    }
+    function toggleOptions(){document.getElementById("optionsWrap").style.display=document.getElementById("customFieldType").value==="select"?"block":"none"}
+    function saveFieldDefinition(){
+      const name=document.getElementById("customFieldName").value.trim(),type=document.getElementById("customFieldType").value,key=document.getElementById("editingFieldKey").value;
+      if(!name){toast("يرجى كتابة اسم الخانة.");return}
+      const options=document.getElementById("customFieldOptions").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+      if(type==="select"&&!options.length){toast("أضف خياراً واحداً على الأقل للقائمة.");return}
+      if(key){const d=customDefs.find(x=>x.key===key);d.name=name;d.type=type;d.options=options}
+      else {const newKey="field_"+Date.now();customDefs.push({key:newKey,name,type,options})}
+      saveData();closeModal("fieldModal");renderDetail();toast("تم حفظ الخانة المخصصة.");
+    }
+    function deleteField(key){if(confirm("سيتم حذف هذه الخانة من جميع التانكات. هل تريد المتابعة؟")){customDefs=customDefs.filter(x=>x.key!==key);tanks.forEach(t=>delete t.custom[key]);saveData();renderDetail();toast("تم حذف الخانة.")}}
+    function deleteCurrentTank(){const t=tanks.find(x=>x.id===currentId);if(confirm(`هل تريد حذف التانك ${t.id} نهائياً؟`)){tanks=tanks.filter(x=>x.id!==currentId);saveData();renderHome();showView("all");toast("تم حذف التانك.");}}
+    function closeModal(id){document.getElementById(id).classList.remove("show")}
+    document.querySelectorAll(".modal-layer").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+    function clearFilters(){document.getElementById("tableSearch").value="";document.getElementById("supplierFilter").value="";document.getElementById("oliveFilter").value="";document.getElementById("statusFilter").value="";renderTable()}
+    function toast(text){document.getElementById("toastText").textContent=text;const el=document.getElementById("toast");el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
+    function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+    renderHome();renderTable();
+  </script>
+</body>
+</html>
